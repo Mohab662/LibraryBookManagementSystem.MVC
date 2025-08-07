@@ -1,0 +1,32 @@
+﻿@model Book
+
+<div class="card shadow-sm" style="width: 35rem; margin:auto; margin-top: 20px;">
+    <div class="card-body">
+        <h3 class="card-title text-primary">@Model.Title</h3>
+        <hr />
+
+        <p class="card-text"><strong>Author:</strong> @Model.Author?.Name</p>
+        @if (Model.Author != null)
+        {
+            <p class="card-text text-muted">
+                <small>Born: @Model.Author.DateOfBirth.ToString("yyyy-MM-dd")</small>
+            </p>
+        }
+
+        <p class="card-text"><strong>Category:</strong> @Model.Category</p>
+        <p class="card-text"><strong>Publication Date:</strong> @Model.PublicationDate.ToString("yyyy-MM-dd")</p>
+        <p class="card-text">
+            <strong>Status:</strong>
+            @if (Model.IsAvailable)
+            {
+                <span class="badge bg-success">Available</span>
+            }
+            else
+            {
+                <span class="badge bg-danger">Not Available</span>
+            }
+        </p>
+
+        <a href="/Books/GetAll" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>
